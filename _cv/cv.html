@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<!--
+  Source of files/CV_Leon.pdf (Jekyll ignores this _cv folder). Rebuild the PDF with:
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --no-pdf-header-footer \
+    --virtual-time-budget=10000 --print-to-pdf=files/CV_Leon.pdf "file://$PWD/_cv/cv.html"
+  ATS notes: one column, real text, standard headings, no tables/icons, ligatures off.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Leon Suarez-Rodriguez - CV</title>
+<meta name="author" content="Leon Suarez-Rodriguez">
+<meta name="description" content="CV of Leon Suarez-Rodriguez, deep learning researcher in computational imaging and inverse problems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<style>
+  @page { size: Letter; margin: 0.55in 0.62in 0.5in; }
+
+  :root {
+    --ink: #1c2130;
+    --muted: #5b6377;
+    --rule: #dde2ec;
+    --cyan: #14859c;
+    --violet: #7056d6;
+    --pink: #d63f82;
+  }
+
+  * { box-sizing: border-box; }
+
+  html {
+    -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+  }
+
+  body {
+    margin: 0;
+    font-family: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+    font-size: 9.9pt;
+    line-height: 1.4;
+    color: var(--ink);
+    /* ligatures (fi, fl) break keyword matching in some ATS parsers */
+    font-variant-ligatures: none;
+    font-feature-settings: "liga" 0, "clig" 0;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* ---------- Header ---------- */
+  header { margin-bottom: 4pt; }
+
+  h1 {
+    margin: 0;
+    font-size: 23pt;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+
+  .headline {
+    margin: 3pt 0 6pt;
+    font-size: 11pt;
+    font-weight: 500;
+    color: var(--cyan);
+  }
+
+  .contact {
+    margin: 0;
+    font-size: 8.9pt;
+    color: var(--muted);
+  }
+
+  .contact a { color: var(--ink); }
+  .contact a, .contact span.item { white-space: nowrap; }
+  .sep { margin: 0 0.45em; color: var(--pink); }
+
+  .bar {
+    height: 2.5pt;
+    margin: 9pt 0 2pt;
+    border-radius: 2pt;
+    background: linear-gradient(90deg, var(--cyan), var(--violet) 55%, var(--pink));
+  }
+
+  /* ---------- Sections ---------- */
+  h2 {
+    margin: 12pt 0 5pt;
+    padding-bottom: 2.5pt;
+    font-size: 9.6pt;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    border-bottom: 1px solid var(--rule);
+    break-after: avoid;
+  }
+
+  p { margin: 0 0 4pt; }
+
+  .entry { margin-bottom: 7pt; break-inside: avoid; }
+
+  .entry-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12pt;
+  }
+
+  .role { font-weight: 600; }
+  .when {
+    flex-shrink: 0;
+    font-size: 8.9pt;
+    font-weight: 500;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .org { color: var(--muted); font-style: italic; }
+
+  ul {
+    margin: 2.5pt 0 0;
+    padding-left: 13pt;
+  }
+
+  li { margin-bottom: 1.6pt; }
+  ul li::marker { color: var(--pink); }
+
+  .skills p { margin-bottom: 3pt; }
+  .skills strong { color: var(--ink); }
+
+  /* ---------- Publications ---------- */
+  h3 {
+    margin: 7pt 0 3pt;
+    font-size: 9.4pt;
+    font-weight: 600;
+    color: var(--violet);
+    break-after: avoid;
+  }
+
+  ol.pubs {
+    margin: 0;
+    padding-left: 18pt;
+    font-size: 9.2pt;
+    line-height: 1.36;
+  }
+
+  ol.pubs li { margin-bottom: 3pt; break-inside: avoid; padding-left: 2pt; }
+  ol.pubs li::marker { color: var(--muted); font-weight: 500; }
+  ol.pubs b { font-weight: 700; }
+  .venue { font-style: italic; }
+  .doi { color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Leon Suarez-Rodriguez</h1>
+  <p class="headline">Deep Learning Researcher | Computational Imaging | Inverse Problems</p>
+  <p class="contact">
+    <span class="item">Bucaramanga, Colombia</span><span class="sep">|</span><a href="mailto:leonsuarez24@gmail.com">leonsuarez24@gmail.com</a><span class="sep">|</span><a href="https://leonsuarez24.github.io">leonsuarez24.github.io</a><span class="sep">|</span><a href="https://www.linkedin.com/in/leon-suarez24/">linkedin.com/in/leon-suarez24</a><span class="sep">|</span><a href="https://github.com/leonsuarez24">github.com/leonsuarez24</a><span class="sep">|</span><a href="https://scholar.google.com/citations?user=FAT4XIUAAAAJ&amp;hl=en">Google Scholar</a>
+  </p>
+  <div class="bar" aria-hidden="true"></div>
+</header>
+
+<section>
+  <h2>Summary</h2>
+  <p>Deep learning researcher and Ph.D. student in Computer Science with 3+ years of experience building and validating neural network models for computational imaging, inverse problems and geophysics. Author of 13 peer-reviewed publications (4 as first author), including <b>NeurIPS 2025</b>, <b>IEEE Transactions on Computational Imaging</b>, <b>IEEE Transactions on Geoscience and Remote Sensing</b> and <b>IEEE Access</b>. Experienced in knowledge distillation, diffusion models, implicit neural representations and model-based deep learning, and in turning research into reproducible PyTorch code and open-source software.</p>
+</section>
+
+<section class="skills">
+  <h2>Skills</h2>
+  <p><strong>Machine learning:</strong> deep learning, knowledge distillation, diffusion models, generative adversarial networks (GANs), implicit neural representations, algorithm unrolling, model-based deep learning, action recognition.</p>
+  <p><strong>Imaging and signal processing:</strong> inverse problems, computational imaging, compressive sensing, optical system design (coded apertures, phase masks), phase retrieval, sparse-view CT reconstruction, single-pixel imaging, image processing.</p>
+  <p><strong>Geoscience:</strong> seismic data reconstruction, 3D gravity inversion, spatial interpolation of geophysical data.</p>
+  <p><strong>Tools:</strong> Python, PyTorch, Jupyter, Git, GitHub, LaTeX.</p>
+  <p><strong>Professional:</strong> scientific writing, peer-reviewed publishing, technical reports, conference presentations, workshop organization.</p>
+</section>
+
+<section>
+  <h2>Experience</h2>
+
+  <div class="entry">
+    <div class="entry-head"><span class="role">Assistant Researcher, Project 8091</span><span class="when">Sep 2025 – Jul 2026</span></div>
+    <div class="org">Universidad Industrial de Santander, Bucaramanga, Colombia</div>
+    <ul>
+      <li>Developed and benchmarked coordinate-based neural networks (continuous representations) for spatial interpolation of gravimetry data, validated with field data from the Cerro Machín volcano.</li>
+      <li>Integrated the deep learning interpolation algorithms into a maintained shared repository, and led the technical meetings that defined the computational requirements, languages and graphical interface of the software.</li>
+      <li>Wrote the final technical reports validating the model across sampling rates and topographic conditions (O2R1–O2R5), and prepared a publishable manuscript with the results.</li>
+      <li>Presented project results at scientific events and organized workshops, seminars and knowledge-transfer activities.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="entry-head"><span class="role">Assistant Researcher, Project 3925</span><span class="when">Aug 2023 – Dec 2023</span></div>
+    <div class="org">Universidad Industrial de Santander, Bucaramanga, Colombia</div>
+    <ul>
+      <li>Modeled the degradation of poststack seismic images mathematically and implemented controlled degradations (noise, blur, geometric transformations) with image and signal processing techniques.</li>
+      <li>Surveyed state-of-the-art methods for poststack seismic image processing and supported dissemination activities.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="entry-head"><span class="role">Assistant Researcher, Project 3735</span><span class="when">Jun 2023 – Jul 2023</span></div>
+    <div class="org">Universidad Industrial de Santander, Bucaramanga, Colombia</div>
+    <ul>
+      <li>Designed, implemented and trained a preliminary deep learning model for action recognition.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Education</h2>
+
+  <div class="entry">
+    <div class="entry-head"><span class="role">Ph.D. in Computer Science</span><span class="when">In progress</span></div>
+    <div class="org">Universidad Industrial de Santander, Bucaramanga, Colombia</div>
+    <p>High-Dimensional Signal Processing (HDSP) group, advised by Prof. Henry Arguello. Research on inverse problems and deep learning for computational imaging and geosciences.</p>
+  </div>
+
+  <div class="entry">
+    <div class="entry-head"><span class="role">M.Sc. in Computer and Systems Engineering</span><span class="when">Sep 2025</span></div>
+    <div class="org">Universidad Industrial de Santander, Bucaramanga, Colombia</div>
+  </div>
+
+  <div class="entry">
+    <div class="entry-head"><span class="role">B.Sc. in Civil Engineering, Cum Laude</span><span class="when">Apr 2023</span></div>
+    <div class="org">Universidad Industrial de Santander, Bucaramanga, Colombia</div>
+  </div>
+</section>
+
+<section>
+  <h2>Open-Source Software</h2>
+  <div class="entry">
+    <div class="entry-head"><span class="role">PyColibri, contributor</span><span class="when"><a href="https://github.com/pycolibri/pycolibri">github.com/pycolibri/pycolibri</a></span></div>
+    <p>PyTorch library for optimizing learnable optical-system parameters with deep learning: imaging systems, neural networks, model-based recovery algorithms, regularizers and datasets in one framework.</p>
+    <p>Code for first-author papers (DKDCIS, DICE, Depth-gravity-inversion) is public at <a href="https://github.com/leonsuarez24">github.com/leonsuarez24</a>.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Languages</h2>
+  <p><strong>Spanish:</strong> native<span class="sep">|</span><strong>English:</strong> professional working proficiency</p>
+</section>
+
+<section>
+  <h2>Publications</h2>
+
+  <h3>Journal Articles</h3>
+  <ol class="pubs">
+    <li><b>L. Suarez-Rodriguez</b>, P. Goyes-Peñafiel, J. Torres-Quintero and H. Arguello, “Depth-Aware Implicit Neural Representation Priors for 3D Gravity Inversion,” <span class="venue">IEEE Access</span>, 2026. <a class="doi" href="https://doi.org/10.1109/ACCESS.2026.3761748">doi:10.1109/ACCESS.2026.3761748</a></li>
+    <li><b>L. Suarez-Rodriguez</b>, R. Jacome and H. Arguello, “Distilling Knowledge for Designing Computational Imaging Systems,” <span class="venue">IEEE Transactions on Computational Imaging</span>, vol. 11, pp. 1306–1319, 2025. <a class="doi" href="https://doi.org/10.1109/TCI.2025.3612849">doi:10.1109/TCI.2025.3612849</a></li>
+    <li>P. Goyes-Peñafiel, <b>L. Suarez-Rodriguez</b>, C. V. Correa and H. Arguello, “GAN-Supervised Seismic Data Reconstruction: An Enhanced-Learning for Improved Generalization,” <span class="venue">IEEE Transactions on Geoscience and Remote Sensing</span>, vol. 62, Art. no. 5921910, 2024. <a class="doi" href="https://doi.org/10.1109/TGRS.2024.3434474">doi:10.1109/TGRS.2024.3434474</a></li>
+  </ol>
+
+  <h3>Conference Papers</h3>
+  <ol class="pubs" start="4">
+    <li>R. Jacome, R. Gualdrón-Hurtado, <b>L. Suarez-Rodriguez</b> and H. Arguello, “NPN: Non-Linear Projections of the Null-Space for Imaging Inverse Problems,” <span class="venue">Advances in Neural Information Processing Systems (NeurIPS)</span>, 2025.</li>
+    <li><b>L. Suarez-Rodriguez</b>, R. Jacome, R. Gualdrón-Hurtado, A. Mantilla-Dulcey and H. Arguello, “DICE: Diffusion Consensus Equilibrium for Sparse-View CT Reconstruction,” <span class="venue">IEEE CAMSAP</span>, pp. 261–265, 2025. <a class="doi" href="https://doi.org/10.1109/CAMSAP66162.2025.11423960">doi:10.1109/CAMSAP66162.2025.11423960</a></li>
+    <li>R. Jacome, R. Gualdrón-Hurtado, <b>L. Suarez-Rodriguez</b> and H. Arguello, “UTOPY: Unrolling Algorithm Learning via Fidelity Homotopy for Inverse Problems,” <span class="venue">IEEE CAMSAP</span>, pp. 176–180, 2025. <a class="doi" href="https://doi.org/10.1109/CAMSAP66162.2025.11423864">doi:10.1109/CAMSAP66162.2025.11423864</a></li>
+    <li>R. Gualdrón-Hurtado, R. Jacome, <b>L. Suarez</b>, L. Galvis and H. Arguello, “Deep Distillation Gradient Preconditioning for Inverse Problems,” <span class="venue">IEEE CAMSAP</span>, pp. 166–170, 2025. <a class="doi" href="https://doi.org/10.1109/CAMSAP66162.2025.11423951">doi:10.1109/CAMSAP66162.2025.11423951</a></li>
+    <li>K. Fonseca, <b>L. Suarez-Rodriguez</b>, A. Jerez, F. Gutierrez-Barragan and H. Arguello, “Single Snapshot Distillation for Phase Coded Mask Design in Phase Retrieval,” <span class="venue">IEEE International Conference on Image Processing (ICIP)</span>, pp. 2019–2024, 2025. <a class="doi" href="https://doi.org/10.1109/ICIP55913.2025.11084573">doi:10.1109/ICIP55913.2025.11084573</a></li>
+    <li>R. Jacome, <b>L. Suarez</b>, R. Gualdrón-Hurtado, L. Gonzalez and H. Arguello, “Learning to Reconstruct Signals With Inexact Sensing Operator via Knowledge Distillation,” <span class="venue">IEEE ICASSP</span>, pp. 1–5, 2025. <a class="doi" href="https://doi.org/10.1109/ICASSP49660.2025.10887652">doi:10.1109/ICASSP49660.2025.10887652</a></li>
+    <li>R. Gualdrón-Hurtado, R. Jacome, <b>L. Suarez</b>, E. Martinez and H. Arguello, “Improving Compressive Imaging Recovery via Measurement Augmentation,” <span class="venue">IEEE ICASSP</span>, pp. 1–5, 2025. <a class="doi" href="https://doi.org/10.1109/ICASSP49660.2025.10888734">doi:10.1109/ICASSP49660.2025.10888734</a></li>
+    <li>E. Martinez, <b>L. Suarez</b>, R. Gualdrón-Hurtado, R. Jacome and H. Arguello, “Compressive Imaging Reconstruction via Conditional Diffusion Model With Augmented Measurements,” <span class="venue">IEEE ICASSP</span>, pp. 1–5, 2025. <a class="doi" href="https://doi.org/10.1109/ICASSP49660.2025.10889114">doi:10.1109/ICASSP49660.2025.10889114</a></li>
+    <li>J. Barrios, S. Rodríguez, K. Fonseca, <b>L. Suarez-Rodriguez</b> and H. Arguello, “Knowledge Distillation for Single Pixel Imaging Classification,” <span class="venue">Symposium of Image, Signal Processing, and Artificial Vision (STSIVA)</span>, pp. 1–5, 2025. <a class="doi" href="https://doi.org/10.1109/STSIVA66383.2025.11156497">doi:10.1109/STSIVA66383.2025.11156497</a></li>
+    <li><b>L. Suarez-Rodriguez</b>, R. Jacome and H. Arguello, “Highly Constrained Coded Aperture Imaging Systems Design Via a Knowledge Distillation Approach,” <span class="venue">IEEE International Conference on Image Processing (ICIP)</span>, pp. 3993–3999, 2024. <a class="doi" href="https://doi.org/10.1109/ICIP51287.2024.10648100">doi:10.1109/ICIP51287.2024.10648100</a></li>
+  </ol>
+</section>
+
+</body>
+</html>

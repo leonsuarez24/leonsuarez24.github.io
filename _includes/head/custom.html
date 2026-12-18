@@ -2,10 +2,13 @@
 
 <!-- start custom head snippets -->
 
+<!-- Apply a saved dark-mode choice before first paint, so the page never flashes the other theme -->
+<script>try { if (localStorage.getItem("theme") === "dark") document.documentElement.setAttribute("data-theme", "dark"); } catch (e) {}</script>
+
 <!-- Display and text typefaces -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
 
 <!-- Support for Academicons -->
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
@@ -19,6 +22,6 @@
 <link rel="apple-touch-icon" href="{{ base_path }}/images/favicon.svg?v=3"/>
 <link rel="manifest" href="{{ base_path }}/images/manifest.json"/>
 <link rel="icon" type="image/svg+xml" sizes="any" href="{{ base_path }}/images/favicon.svg?v=3"/>
-<meta name="theme-color" content="#080712"/>
+<meta name="theme-color" content="#f6f7fb"/>
 
 <!-- end custom head snippets -->

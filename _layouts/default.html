@@ -5,7 +5,7 @@ layout: compress
 {% include base_path %}
 
 <!doctype html>
-<html lang="{{ site.locale | slice: 0,2 }}" class="no-js"{% if site.site_theme == "dark" or site.site_theme == "synthwave" %} data-theme="dark"{% endif %}>
+<html lang="{{ site.locale | slice: 0,2 }}" class="no-js"{% if site.site_theme == "dark" %} data-theme="dark"{% elsif site.site_theme == "synthwave" %} data-theme="light"{% endif %}>
   <head>
     {% include head.html %}
     {% include head/custom.html %}
@@ -14,73 +14,8 @@ layout: compress
   <body>
 
     <div class="synth-scene" aria-hidden="true">
-      <div class="synth-aurora"></div>
       <div class="synth-stars"></div>
-      <div class="synth-city synth-city--far"></div>
-      <div class="synth-city synth-city--near"></div>
-      <div class="synth-ocean"></div>
-
-      <svg class="synth-palm synth-palm--left" viewBox="0 0 140 260" xmlns="http://www.w3.org/2000/svg" focusable="false">
-        <g fill="none" stroke="currentColor" stroke-linecap="square" stroke-linejoin="bevel">
-          <path class="palm-trunk" d="M57 260C65 218 62 172 73 91"/>
-          <path d="M73 91C49 63 22 58 4 69M73 91C51 49 38 27 18 17M73 91C70 49 76 23 91 4M73 91C94 54 116 43 137 46M73 91C104 75 124 76 139 89M73 91C47 82 23 86 8 104"/>
-        </g>
-      </svg>
-
-      <svg class="synth-palm synth-palm--right" viewBox="0 0 140 260" xmlns="http://www.w3.org/2000/svg" focusable="false">
-        <g fill="none" stroke="currentColor" stroke-linecap="square" stroke-linejoin="bevel">
-          <path class="palm-trunk" d="M57 260C65 218 62 172 73 91"/>
-          <path d="M73 91C49 63 22 58 4 69M73 91C51 49 38 27 18 17M73 91C70 49 76 23 91 4M73 91C94 54 116 43 137 46M73 91C104 75 124 76 139 89M73 91C47 82 23 86 8 104"/>
-        </g>
-      </svg>
-
-      <svg class="synth-symbol synth-symbol--portal" viewBox="0 0 170 160" xmlns="http://www.w3.org/2000/svg" focusable="false">
-        <g fill="none" stroke="currentColor" stroke-linecap="square" stroke-linejoin="bevel">
-          <path class="symbol-main" d="M85 7L161 149H9Z"/>
-          <path class="symbol-inner" d="M85 43L128 126H42Z"/>
-          <path class="symbol-detail" d="M28 114H142M20 131H151M85 7V43M61 90H109"/>
-          <circle class="symbol-node" cx="85" cy="90" r="7"/>
-        </g>
-      </svg>
-
-      <svg class="synth-symbol synth-symbol--crystal" viewBox="0 0 170 170" xmlns="http://www.w3.org/2000/svg" focusable="false">
-        <g fill="none" stroke="currentColor" stroke-linecap="square" stroke-linejoin="bevel">
-          <path class="symbol-main" d="M85 5L156 58L128 157H42L14 58Z"/>
-          <path class="symbol-inner" d="M85 5L111 58L85 157L59 58ZM14 58H156M42 157L59 58H111L128 157"/>
-          <path class="symbol-detail" d="M59 58L85 84L111 58M85 84V157"/>
-          <circle class="symbol-node" cx="85" cy="84" r="6"/>
-        </g>
-      </svg>
-
-      <svg class="synth-alien" viewBox="0 0 140 250" xmlns="http://www.w3.org/2000/svg" focusable="false">
-        <g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-          <path class="alien-head" d="M70 8C43 8 27 28 29 53C31 77 47 98 70 106C93 98 109 77 111 53C113 28 97 8 70 8Z"/>
-          <path class="alien-body" d="M57 103C49 120 47 153 52 181C57 194 83 194 88 181C93 153 91 120 83 103Z"/>
-          <path class="alien-limbs" d="M54 119C42 139 35 160 31 184M86 119C98 139 105 160 109 184M61 188L55 239M79 188L85 239"/>
-          <path class="alien-feet" d="M55 239H43M85 239H97"/>
-          <g class="alien-eyes">
-            <ellipse cx="52" cy="53" rx="8" ry="14" transform="rotate(-24 52 53)"/>
-            <ellipse cx="88" cy="53" rx="8" ry="14" transform="rotate(24 88 53)"/>
-          </g>
-          <path class="alien-mouth" d="M64 82Q70 85 76 82"/>
-        </g>
-      </svg>
-
     </div>
-
-    <svg class="synth-ufo" viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-      <path class="ufo-beam" d="M91 80L48 146H252L209 80Z"/>
-      <g stroke-linecap="square" stroke-linejoin="bevel">
-        <path class="ufo-dome" d="M84 70C98 27 121 14 150 14S202 27 216 70Z"/>
-        <path class="ufo-body" d="M20 72C43 53 83 47 150 47S257 53 280 72C258 101 217 112 150 112S42 101 20 72Z"/>
-        <path class="ufo-rim" d="M21 72C65 86 105 91 150 91S235 86 279 72M58 94H242"/>
-        <g class="ufo-lights">
-          <circle cx="66" cy="82" r="5"/><circle cx="108" cy="94" r="5"/>
-          <circle cx="150" cy="98" r="5"/><circle cx="192" cy="94" r="5"/>
-          <circle cx="234" cy="82" r="5"/>
-        </g>
-      </g>
-    </svg>
 
     {% include browser-upgrade.html %}
     {% include masthead.html %}

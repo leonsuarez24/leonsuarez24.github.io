@@ -15,8 +15,8 @@ Leon Suarez-Rodriguez received a B.S.E. degree in Civil Engineering from Univers
 
 Selected news
 ======
+* **Dec 2026** — *Depth-Aware Implicit Neural Representation Priors for 3D Gravity Inversion* published in **IEEE Access** ([DOI](https://doi.org/10.1109/ACCESS.2026.3761748), [code](https://github.com/leonsuarez24/Depth-gravity-inversion)).
 * **Aug 2026** — Preprint out: *Depth-Aware Implicit Neural Representation Priors for 3D Gravity Inversion* ([arXiv:2608.08959](https://arxiv.org/abs/2608.08959)).
-* **May 2026** — Preprint out: *DIPA: Distilled Preconditioned Algorithms for Solving Imaging Inverse Problems* ([arXiv:2605.15456](https://arxiv.org/abs/2605.15456)).
 * **Dec 2025** — Three papers presented at **CAMSAP 2025**, Punta Cana: *DICE*, *UTOPY* and *Deep Distillation Gradient Preconditioning*.
 * **Dec 2025** — *NPN: Non-Linear Projections of the Null-Space for Imaging Inverse Problems* accepted at **NeurIPS 2025**.
 * **Sep 2025** — *Distilling Knowledge for Designing Computational Imaging Systems* published in **IEEE Transactions on Computational Imaging**.

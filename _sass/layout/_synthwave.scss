@@ -1,16 +1,18 @@
 /* ==========================================================================
    SYNTHWAVE PERSONALITY LAYER
-   A restrained, editorial take on synthwave for an academic portfolio.
+   An editorial take on synthwave for an academic portfolio: one quiet retro
+   horizon behind the content, readable type, and neon used only as accent.
    ========================================================================== */
+
+$display-font : "Orbitron", "IBM Plex Sans", $sans-serif;
+$text-font    : "IBM Plex Sans", $sans-serif;
+$mono-font    : "IBM Plex Mono", $monospace;
 
 /* ---------- Typography ------------------------------------------------- */
 
 body {
-  font-family: "Rajdhani", $sans-serif;
-  font-size: 1.04rem;
-  font-weight: 500;
+  font-family: $text-font;
   line-height: 1.65;
-  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M4 2v22l6-6 4 10 5-2-4-10h9z' fill='%23080712' stroke='%2357e8f2' stroke-width='2' stroke-linejoin='miter'/%3E%3Cpath d='M5 3v16l5-5h8z' fill='%23ff4fa3' opacity='.72'/%3E%3C/svg%3E") 4 2, auto;
 }
 
 p, li, dl, dt, dd,
@@ -18,72 +20,48 @@ label, input, textarea, select,
 table, th, td,
 .page__lead,
 .author__bio,
-.author__urls,
 .pub-cite {
-  font-family: "Rajdhani", $sans-serif;
+  font-family: $text-font;
 }
 
 code, pre, kbd, samp,
 .highlighter-rouge {
-  font-family: "Share Tech Mono", $monospace;
+  font-family: $mono-font;
 }
 
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  pointer-events: none;
-  opacity: var(--scanline-alpha);
-  background: repeating-linear-gradient(
-    to bottom,
-    rgba(0, 0, 0, 0.26) 0 1px,
-    transparent 1px 4px
-  );
-  contain: strict;
-  transform: translateZ(0);
-}
-
-a,
-button,
-[role="button"],
-input[type="button"],
-input[type="submit"] {
-  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M8 2h6v10h3V8h4v4h3V9h4v12h-3v5H12v-3H8z' fill='%23080712' stroke='%23ff4fa3' stroke-width='2' stroke-linejoin='miter'/%3E%3Cpath d='M10 4h2v12h-2zm5 10h2v6h-2zm5 0h2v6h-2zm5-1h1v7h-1z' fill='%2357e8f2'/%3E%3C/svg%3E") 8 2, pointer;
-}
-
-h1, h2, h3, h4, h5, h6,
+/* Orbitron is the signature: kept to titles so long text stays readable. */
+h1, h2,
 .page__title,
-.archive__item-title,
 .author__name {
-  font-family: "Orbitron", "Rajdhani", $sans-serif;
+  font-family: $display-font;
   font-weight: 700;
   letter-spacing: 0.015em;
+}
+
+h3, h4, h5, h6,
+.archive__item-title {
+  font-family: $text-font;
+  font-weight: 600;
+  letter-spacing: 0;
 }
 
 button,
 .btn,
 .greedy-nav a,
 .masthead__menu-item a {
-  font-family: "Orbitron", "Rajdhani", $sans-serif;
+  font-family: $text-font;
 }
 
 .page__title {
-  font-size: clamp(1.8rem, 4vw, 2.65rem);
-  line-height: 1.15;
+  font-size: clamp(1.7rem, 3.6vw, 2.4rem);
+  line-height: 1.18;
   color: var(--neon-cyan);
-  text-shadow: var(--glow-cyan);
-}
-
-h1,
-h2 {
-  text-shadow: var(--glow-heading);
+  text-shadow: var(--glow-cyan-soft);
 }
 
 h2 {
   padding-bottom: 0.35em;
   border-bottom: 1px solid var(--heading-rule);
-  border-bottom-color: var(--heading-rule);
   box-shadow: var(--heading-border-glow);
 }
 
@@ -104,10 +82,9 @@ a {
 
 a:hover {
   text-decoration-thickness: 2px;
-  text-shadow: var(--glow-link);
 }
 
-/* ---------- Quiet ambient backdrop ------------------------------------ */
+/* ---------- Retro horizon backdrop ------------------------------------ */
 
 .synth-scene {
   position: fixed;
@@ -119,28 +96,10 @@ a:hover {
   background:
     radial-gradient(circle at 5% 12%, var(--ambient-cyan), transparent 34rem),
     radial-gradient(circle at 94% 10%, var(--ambient-pink), transparent 36rem),
-    radial-gradient(circle at 18% 78%, var(--ambient-green), transparent 28rem),
-    radial-gradient(circle at 76% 68%, var(--ambient-yellow), transparent 26rem),
     linear-gradient(160deg, transparent 35%, var(--ambient-violet));
-  background-size: 135% 135%;
 }
 
-.synth-scene::before {
-  content: "";
-  position: absolute;
-  top: clamp(7rem, 14vh, 11rem);
-  right: clamp(1rem, 8vw, 9rem);
-  width: clamp(170px, 24vw, 330px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  opacity: var(--sun-alpha);
-  background: linear-gradient(180deg, var(--sun-top), var(--sun-bottom));
-  box-shadow: var(--sun-glow);
-  z-index: 1;
-  -webkit-mask-image: repeating-linear-gradient(to bottom, #000 0 11px, transparent 11px 16px);
-          mask-image: repeating-linear-gradient(to bottom, #000 0 11px, transparent 11px 16px);
-}
-
+/* Perspective grid */
 .synth-scene::after {
   content: "";
   position: absolute;
@@ -160,111 +119,6 @@ a:hover {
           mask-image: linear-gradient(to bottom, transparent, #000);
 }
 
-.synth-aurora {
-  position: absolute;
-  inset: -18%;
-  z-index: 0;
-  opacity: var(--aurora-alpha);
-  background:
-    radial-gradient(ellipse at 30% 70%, var(--aurora-green), transparent 28%),
-    radial-gradient(ellipse at 70% 58%, var(--aurora-yellow), transparent 26%);
-  filter: blur(28px);
-  will-change: transform;
-  animation: synth-aurora-drift 13s ease-in-out infinite alternate;
-}
-
-.synth-city {
-  position: absolute;
-  right: -2%;
-  left: -2%;
-  width: 104%;
-  background-color: var(--city-fill);
-  background-image: radial-gradient(circle, var(--city-window) 0 1px, transparent 1.5px);
-  background-size: 19px 16px;
-  filter: var(--city-glow);
-}
-
-.synth-city--far {
-  bottom: 43%;
-  z-index: 1;
-  height: 19%;
-  opacity: var(--city-far-alpha);
-  clip-path: polygon(
-    0 100%, 0 60%, 3% 60%, 3% 38%, 7% 38%, 7% 67%, 11% 67%, 11% 48%,
-    15% 48%, 15% 25%, 18% 25%, 18% 57%, 22% 57%, 22% 42%, 27% 42%,
-    27% 70%, 31% 70%, 31% 33%, 35% 33%, 35% 18%, 38% 18%, 38% 56%,
-    43% 56%, 43% 37%, 47% 37%, 47% 64%, 51% 64%, 51% 28%, 55% 28%,
-    55% 51%, 60% 51%, 60% 22%, 64% 22%, 64% 59%, 69% 59%, 69% 40%,
-    73% 40%, 73% 67%, 78% 67%, 78% 30%, 82% 30%, 82% 49%, 87% 49%,
-    87% 18%, 90% 18%, 90% 57%, 95% 57%, 95% 35%, 100% 35%, 100% 100%
-  );
-}
-
-.synth-city--near {
-  bottom: 40%;
-  z-index: 2;
-  height: 23%;
-  opacity: var(--city-near-alpha);
-  background-size: 23px 20px;
-  background-position: 7px 5px;
-  clip-path: polygon(
-    0 100%, 0 72%, 5% 72%, 5% 45%, 10% 45%, 10% 79%, 15% 79%,
-    15% 54%, 20% 54%, 20% 31%, 25% 31%, 25% 68%, 30% 68%, 30% 40%,
-    36% 40%, 36% 82%, 42% 82%, 42% 52%, 47% 52%, 47% 21%, 52% 21%,
-    52% 62%, 58% 62%, 58% 43%, 64% 43%, 64% 74%, 70% 74%, 70% 28%,
-    75% 28%, 75% 57%, 81% 57%, 81% 37%, 86% 37%, 86% 69%, 92% 69%,
-    92% 47%, 96% 47%, 96% 63%, 100% 63%, 100% 100%
-  );
-}
-
-.synth-ocean {
-  position: absolute;
-  top: 55%;
-  left: -10%;
-  width: 120%;
-  z-index: 2;
-  height: 22%;
-  border-top: 2px solid var(--ocean-line);
-  background:
-    repeating-linear-gradient(168deg, transparent 0 17px, var(--ocean-ripple) 18px 19px),
-    linear-gradient(180deg, var(--ocean-top), var(--ocean-bottom));
-  background-size: 150% 100%, 100% 100%;
-  box-shadow: var(--ocean-glow);
-  will-change: transform;
-  animation: synth-ocean-shimmer 9s ease-in-out infinite alternate;
-}
-
-.synth-palm {
-  position: absolute;
-  bottom: 0;
-  z-index: 4;
-  height: min(50vh, 480px);
-  width: auto;
-  opacity: var(--palm-alpha);
-  overflow: visible;
-}
-
-.synth-palm path {
-  stroke-width: 3;
-  vector-effect: non-scaling-stroke;
-}
-
-.synth-palm .palm-trunk { stroke-width: 6; }
-
-.synth-palm--left {
-  left: -0.6rem;
-  color: var(--neon-green);
-  filter: var(--palm-green-glow);
-  transform: rotate(-3deg);
-}
-
-.synth-palm--right {
-  right: -0.6rem;
-  color: var(--neon-yellow);
-  filter: var(--palm-yellow-glow);
-  transform: scaleX(-1) rotate(-3deg);
-}
-
 .synth-stars {
   position: absolute;
   inset: 0;
@@ -276,200 +130,6 @@ a:hover {
     radial-gradient(circle, var(--star-yellow) 0 1px, transparent 1.6px);
   background-position: 12px 18px, 64px 73px, 103px 31px;
   background-size: 137px 109px, 193px 151px, 229px 181px;
-  will-change: opacity, transform;
-  animation: synth-stars-twinkle 5.8s ease-in-out infinite alternate;
-}
-
-.synth-symbol {
-  position: absolute;
-  z-index: 3;
-  width: clamp(120px, 13vw, 190px);
-  height: auto;
-  overflow: visible;
-  opacity: var(--symbol-alpha);
-  will-change: transform;
-}
-
-.synth-symbol path,
-.synth-symbol circle {
-  vector-effect: non-scaling-stroke;
-}
-
-.symbol-main {
-  stroke-width: 3;
-  fill: var(--symbol-fill);
-}
-
-.symbol-inner {
-  stroke: var(--neon-purple);
-  stroke-width: 2;
-}
-
-.symbol-detail {
-  stroke: var(--neon-yellow);
-  stroke-width: 1.5;
-}
-
-.symbol-node {
-  stroke: var(--neon-yellow);
-  stroke-width: 2;
-  fill: var(--symbol-node-fill);
-}
-
-.synth-symbol--portal {
-  top: clamp(6.5rem, 17vh, 11rem);
-  left: clamp(0.5rem, 4vw, 4rem);
-  color: var(--neon-cyan);
-  filter: var(--symbol-cyan-glow);
-  animation: synth-symbol-portal-float 7.2s ease-in-out infinite alternate;
-}
-
-.synth-symbol--crystal {
-  right: clamp(0.5rem, 4vw, 4rem);
-  bottom: clamp(5rem, 14vh, 10rem);
-  color: var(--neon-pink);
-  filter: var(--symbol-pink-glow);
-  animation: synth-symbol-crystal-float 8.4s ease-in-out -2.8s infinite alternate;
-}
-
-.synth-ufo {
-  position: fixed;
-  top: clamp(5.25rem, 11vh, 7.5rem);
-  right: clamp(0.5rem, 2.5vw, 2.5rem);
-  left: auto;
-  z-index: 5;
-  width: clamp(190px, 19vw, 285px);
-  height: auto;
-  overflow: visible;
-  opacity: var(--ufo-alpha);
-  filter: var(--ufo-glow);
-  will-change: transform;
-  pointer-events: none;
-  animation: synth-ufo-flight 10.5s ease-in-out infinite alternate;
-}
-
-.synth-ufo path,
-.synth-ufo circle,
-.synth-alien path,
-.synth-alien ellipse {
-  vector-effect: non-scaling-stroke;
-}
-
-.ufo-beam {
-  stroke: none;
-  fill: var(--ufo-beam-fill);
-  transform-origin: 50% 55%;
-  animation: synth-ufo-beam 2.4s ease-in-out infinite alternate;
-}
-
-.ufo-dome {
-  stroke: var(--neon-purple);
-  stroke-width: 2;
-  fill: var(--ufo-dome-fill);
-}
-
-.ufo-body {
-  stroke: var(--neon-cyan);
-  stroke-width: 3;
-  fill: var(--ufo-body-fill);
-}
-
-.ufo-rim {
-  stroke: var(--neon-pink);
-  stroke-width: 2;
-  fill: none;
-}
-
-.ufo-lights circle {
-  stroke: var(--neon-yellow);
-  stroke-width: 1.5;
-  fill: var(--ufo-light-fill);
-}
-
-.synth-alien {
-  position: absolute;
-  right: clamp(3rem, 7vw, 7rem);
-  bottom: 0;
-  z-index: 4;
-  height: min(27vh, 250px);
-  width: auto;
-  overflow: visible;
-  color: var(--neon-green);
-  opacity: var(--alien-alpha);
-  filter: var(--alien-glow);
-  will-change: transform;
-  animation: synth-alien-breathe 5.6s ease-in-out -1.3s infinite alternate;
-}
-
-.alien-head,
-.alien-body {
-  stroke-width: 3;
-  fill: var(--alien-body-fill);
-}
-
-.alien-limbs {
-  stroke-width: 3;
-  fill: none;
-}
-
-.alien-feet,
-.alien-mouth {
-  stroke: var(--neon-purple);
-  stroke-width: 2;
-  fill: none;
-}
-
-.alien-eyes {
-  stroke: var(--neon-yellow);
-  stroke-width: 2;
-  fill: var(--alien-eye-fill);
-  transform-origin: 75px 57px;
-  animation: synth-alien-eyes 2.8s ease-in-out infinite alternate;
-}
-
-@keyframes synth-aurora-drift {
-  from { transform: translate3d(-3%, 2%, 0) scale(0.96); }
-  to   { transform: translate3d(5%, -4%, 0) scale(1.08); }
-}
-
-@keyframes synth-ocean-shimmer {
-  from { transform: translate3d(-2.5%, 0, 0); }
-  to   { transform: translate3d(2.5%, 0, 0); }
-}
-
-@keyframes synth-stars-twinkle {
-  from { opacity: calc(var(--stars-alpha) * 0.62); transform: translate3d(0, 0, 0); }
-  to   { opacity: var(--stars-alpha); transform: translate3d(4px, -3px, 0); }
-}
-
-@keyframes synth-symbol-portal-float {
-  from { transform: translate3d(-4px, 4px, 0) rotate(-4deg); }
-  to   { transform: translate3d(6px, -7px, 0) rotate(2deg); }
-}
-
-@keyframes synth-symbol-crystal-float {
-  from { transform: translate3d(5px, -3px, 0) rotate(3deg); }
-  to   { transform: translate3d(-6px, 7px, 0) rotate(-4deg); }
-}
-
-@keyframes synth-ufo-flight {
-  from { transform: translate3d(8px, 2px, 0) rotate(-1deg); }
-  to   { transform: translate3d(-46px, -10px, 0) rotate(1deg); }
-}
-
-@keyframes synth-ufo-beam {
-  from { opacity: 0.22; transform: scaleX(0.82); }
-  to   { opacity: 0.82; transform: scaleX(1); }
-}
-
-@keyframes synth-alien-breathe {
-  from { transform: translate3d(0, 1px, 0); }
-  to   { transform: translate3d(0, -4px, 0); }
-}
-
-@keyframes synth-alien-eyes {
-  from { opacity: 0.58; }
-  to   { opacity: 1; }
 }
 
 .masthead { z-index: 3; }
@@ -483,18 +143,11 @@ a:hover {
   position: relative;
   background:
     linear-gradient(var(--panel-bg), var(--panel-bg)) padding-box,
-    linear-gradient(135deg, var(--panel-edge-cyan), var(--neon-green) 22%, transparent 40%, transparent 60%, var(--neon-yellow) 80%, var(--panel-edge-pink)) border-box;
-  border: 2px solid transparent;
+    linear-gradient(135deg, var(--panel-edge-cyan), transparent 32%, transparent 68%, var(--panel-edge-pink)) border-box;
+  border: 1px solid transparent;
   border-radius: 2px;
   box-shadow: var(--panel-shadow);
-  outline: 1px solid var(--panel-outline);
-  outline-offset: 3px;
-  animation: neon-panel-float 7.2s ease-in-out infinite alternate;
 }
-
-.sidebar { animation-duration: 6.4s; animation-direction: alternate-reverse; }
-.archive { animation-delay: -2.1s; }
-.page { animation-delay: -3.4s; }
 
 .page,
 .archive {
@@ -517,27 +170,6 @@ a:hover {
   max-width: 100%;
 }
 
-.sidebar .author__avatar {
-  position: relative;
-}
-
-.sidebar .author__avatar::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 50%;
-  z-index: 2;
-  width: min(100%, 175px);
-  aspect-ratio: 1;
-  pointer-events: none;
-  border: 2px solid var(--neon-green);
-  box-shadow: var(--avatar-glow-bright);
-  opacity: 0.32;
-  transform: translateX(-50%) scale(0.985);
-  will-change: transform, opacity;
-  animation: avatar-neon-pulse 2.8s ease-in-out infinite;
-}
-
 .sidebar .author__avatar img {
   display: block;
   width: 100%;
@@ -557,32 +189,30 @@ a:hover {
 
 .sidebar .author__name {
   max-width: 100%;
-  font-family: "Orbitron", "Rajdhani", $sans-serif;
   font-size: 0.94rem;
   line-height: 1.35;
   letter-spacing: 0.01em;
   overflow-wrap: anywhere;
   color: var(--author-name-color);
-  text-shadow: var(--glow-pink-soft);
 }
 
 .sidebar .author__bio {
   width: 100%;
   max-width: 100%;
-  font-family: "Share Tech Mono", $monospace;
-  font-size: 0.84rem;
-  font-weight: 400;
+  font-size: 0.86rem;
   line-height: 1.5;
+  color: var(--global-text-color-light);
   word-break: normal;
-  hyphens: auto;
+  hyphens: manual;
   overflow-wrap: anywhere;
 }
 
-.sidebar .author__urls li {
+.sidebar .author__urls li,
+.sidebar .author__urls a {
   width: 100%;
   max-width: 100%;
-  font-family: "Share Tech Mono", $monospace;
-  font-size: 0.8rem;
+  font-family: $mono-font;
+  font-size: 0.78rem;
   font-weight: 400;
   line-height: 1.45;
   white-space: normal;
@@ -590,35 +220,14 @@ a:hover {
   overflow-wrap: anywhere;
 }
 
-.sidebar .author__urls a {
-  width: 100%;
-  max-width: 100%;
-  font-family: "Share Tech Mono", $monospace;
-  font-size: 0.8rem;
-  font-weight: 400;
-  padding-right: 0;
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
-
-.contact-copy,
-.contact-copy a {
-  font-family: "Share Tech Mono", $monospace;
-  font-weight: 400;
-  line-height: 1.65;
-}
+.sidebar .author__urls a { padding-right: 0; }
 
 .author__avatar img {
-  border: 3px solid var(--neon-cyan);
+  border: 2px solid var(--neon-cyan);
   border-radius: 0;
   box-shadow: var(--avatar-glow);
-  outline: 2px solid var(--neon-pink);
+  outline: 1px solid var(--neon-pink);
   outline-offset: 4px;
-}
-
-@keyframes avatar-neon-pulse {
-  0%, 100% { opacity: 0.28; transform: translateX(-50%) scale(0.985); }
-  50%      { opacity: 0.76; transform: translateX(-50%) scale(1.015); }
 }
 
 @media screen and (min-width: 925px) {
@@ -658,7 +267,7 @@ a:hover {
 
 .masthead {
   background: var(--masthead-bg);
-  border-bottom: 2px solid var(--masthead-border);
+  border-bottom: 1px solid var(--masthead-border);
   box-shadow: var(--masthead-glow);
 }
 
@@ -666,11 +275,11 @@ a:hover {
   content: "";
   position: absolute;
   left: 50%;
-  bottom: -2px;
+  bottom: -1px;
   width: min(420px, 55vw);
   height: 2px;
   transform: translateX(-50%);
-  background: linear-gradient(90deg, transparent, var(--neon-cyan), var(--neon-green), var(--neon-yellow), var(--neon-pink), transparent);
+  background: linear-gradient(90deg, transparent, var(--neon-cyan), var(--neon-purple), var(--neon-pink), transparent);
   box-shadow: var(--nav-line-glow);
 }
 
@@ -681,23 +290,20 @@ a:hover {
 }
 
 .masthead__menu-item--lg a {
-  font-family: "Orbitron", "Rajdhani", $sans-serif;
-  font-size: 0.9em;
+  font-family: $display-font;
+  font-size: 0.86em;
   font-weight: 700;
   letter-spacing: 0.02em;
 }
 
 .greedy-nav a {
-  font-family: "Orbitron", "Rajdhani", $sans-serif;
-  font-size: 0.9em;
-  font-weight: 600;
-  letter-spacing: 0.01em;
+  font-size: 0.95em;
+  font-weight: 500;
 }
 
 .masthead__menu-item.selected a {
   color: var(--neon-cyan);
   border-bottom-color: var(--neon-cyan);
-  text-shadow: var(--glow-cyan-soft);
 }
 
 /* ---------- Compact action buttons ------------------------------------ */
@@ -705,18 +311,18 @@ a:hover {
 .btn-pill {
   display: inline-flex;
   align-items: center;
-  margin: 0 0.45em 0.45em 0;
-  padding: 0.58em 0.82em;
-  font-family: "Orbitron", "Rajdhani", $sans-serif;
-  font-size: 0.68em;
-  font-weight: 700;
+  margin: 0 0.5em 0.5em 0;
+  padding: 0.55em 0.8em;
+  font-family: $mono-font;
+  font-size: 0.72em;
+  font-weight: 500;
   line-height: 1;
-  letter-spacing: 0.055em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   text-decoration: none;
   color: var(--button-text);
   background: var(--button-bg);
-  border: 2px solid var(--button-border);
+  border: 1px solid var(--button-border);
   border-radius: 0;
   box-shadow: var(--button-glow);
   cursor: pointer;
@@ -730,7 +336,7 @@ a:hover {
   border-color: var(--button-hover-bg);
   box-shadow: var(--button-glow-hover);
   text-decoration: none;
-  transform: translate(-2px, -2px);
+  transform: translate(-1px, -1px);
 }
 
 .btn-pill:focus-visible,
@@ -762,9 +368,8 @@ a:hover {
   padding: clamp(1.1rem, 3vw, 1.7rem);
   overflow: visible;
   background: var(--project-bg);
-  border: 2px solid var(--neon-cyan);
+  border: 1px solid var(--panel-border);
   box-shadow: var(--project-glow);
-  animation: neon-card-float 5.8s ease-in-out infinite alternate-reverse;
 }
 
 .project-card::before {
@@ -773,8 +378,8 @@ a:hover {
   top: 0;
   right: 0;
   left: 0;
-  height: 3px;
-  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-green), var(--neon-yellow), var(--neon-pink));
+  height: 2px;
+  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple), var(--neon-pink));
   box-shadow: var(--heading-line-glow);
 }
 
@@ -788,14 +393,13 @@ a:hover {
 }
 
 .project-card__eyebrow {
-  margin: 0 0 0.25rem;
-  font-family: "Orbitron", "Rajdhani", $sans-serif;
-  font-size: 0.66rem;
-  font-weight: 700;
+  margin: 0 0 0.3rem;
+  font-family: $mono-font;
+  font-size: 0.7rem;
+  font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--neon-green);
-  text-shadow: var(--project-green-glow);
+  color: var(--neon-pink);
 }
 
 .project-card__title {
@@ -804,19 +408,17 @@ a:hover {
   border: 0;
   box-shadow: none;
   color: var(--neon-cyan);
-  text-shadow: var(--glow-cyan);
 }
 
 .project-card__role {
   padding: 0.45em 0.7em;
-  font-family: "Orbitron", "Rajdhani", $sans-serif;
-  font-size: 0.65rem;
-  font-weight: 700;
+  font-family: $mono-font;
+  font-size: 0.7rem;
+  font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--neon-yellow);
-  border: 1px solid var(--neon-yellow);
-  box-shadow: var(--project-role-glow);
+  color: var(--heading-accent);
+  border: 1px solid currentColor;
 }
 
 .project-card__tags {
@@ -830,8 +432,8 @@ a:hover {
 
 .project-card__tags li {
   padding: 0.3em 0.55em;
-  font-family: "Share Tech Mono", $monospace;
-  font-size: 0.78rem;
+  font-family: $mono-font;
+  font-size: 0.76rem;
   color: var(--project-tag-text);
   background: var(--project-tag-bg);
   border: 1px solid var(--project-tag-border);
@@ -845,7 +447,7 @@ a:hover {
   margin-top: 2em;
   padding-bottom: 0.45em;
   font-size: $type-size-4;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.01em;
   border-bottom: 1px solid var(--panel-border);
 }
 
@@ -855,7 +457,7 @@ a:hover {
   width: 3rem;
   height: 2px;
   margin-top: 0.45em;
-  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-green), var(--neon-yellow), var(--neon-purple));
+  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple), var(--neon-pink));
   box-shadow: var(--heading-line-glow);
 }
 
@@ -872,28 +474,24 @@ a:hover {
   padding: 1.15em 1em 1.05em 3em;
   background: var(--publication-box-bg);
   border: 1px solid var(--publication-box-border);
+  border-left: 2px solid var(--neon-cyan);
   box-shadow: var(--publication-box-glow);
   counter-increment: pub;
   content-visibility: auto;
   contain-intrinsic-size: auto 170px;
-  animation: neon-card-float 6.6s ease-in-out infinite alternate;
+  transition: border-color 0.16s ease;
 }
 
-.pub-entry:nth-child(even) {
-  animation-direction: alternate-reverse;
-  animation-delay: -2.4s;
-}
-
-.pub-entry:nth-child(3n) { animation-delay: -4.1s; }
+.pub-entry:hover { border-left-color: var(--neon-pink); }
 
 .pub-entry::before {
   content: counter(pub, decimal-leading-zero);
   position: absolute;
-  left: 0.75em;
-  top: 1.45em;
-  font-family: "Orbitron", "Rajdhani", $sans-serif;
-  font-size: 0.68em;
-  font-weight: 600;
+  left: 0.85em;
+  top: 1.35em;
+  font-family: $mono-font;
+  font-size: 0.72em;
+  font-weight: 500;
   line-height: 1;
   color: var(--global-text-color-light);
   letter-spacing: 0.04em;
@@ -906,7 +504,6 @@ a:hover {
 
 .pub-cite strong {
   color: var(--highlight-text);
-  text-shadow: var(--glow-pink-soft);
 }
 
 .pub-actions {
@@ -917,7 +514,6 @@ a:hover {
 .pub-bib {
   position: relative;
   margin-top: 0.7em;
-  animation: neon-card-float 5.2s ease-in-out infinite alternate-reverse;
 }
 
 .pub-bib[hidden] { display: none; }
@@ -926,12 +522,12 @@ a:hover {
   margin: 0;
   padding: 1.1em 1em;
   overflow-x: auto;
-  font-family: "Share Tech Mono", $monospace;
-  font-size: 0.78em;
+  font-family: $mono-font;
+  font-size: 0.76em;
   line-height: 1.55;
   color: var(--global-code-text-color);
   background: var(--global-code-background-color);
-  border: 2px solid var(--code-border);
+  border: 1px solid var(--code-border);
   border-radius: 0;
   box-shadow: var(--code-glow);
 }
@@ -941,13 +537,15 @@ a:hover {
   top: 0.55em;
   right: 0.55em;
   padding: 0.4em 0.65em;
-  font-family: "Orbitron", "Rajdhani", $sans-serif;
-  font-size: 0.62em;
-  font-weight: 700;
+  font-family: $mono-font;
+  font-size: 0.66em;
+  font-weight: 500;
   line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
   color: var(--button-secondary-text);
   background: var(--panel-solid);
-  border: 2px solid var(--button-secondary-border);
+  border: 1px solid var(--button-secondary-border);
   border-radius: 0;
   box-shadow: var(--button-secondary-glow);
   cursor: pointer;
@@ -959,45 +557,6 @@ a:hover {
   background: var(--neon-purple);
   border-color: var(--neon-purple);
   box-shadow: var(--button-secondary-glow-hover);
-}
-
-/* A separate composited halo lets every frame pulse without repainting it. */
-.page::after,
-.archive::after,
-.sidebar::after,
-.project-card::after,
-.pub-entry::after,
-.pub-bib::after {
-  content: "";
-  position: absolute;
-  inset: -2px;
-  pointer-events: none;
-  border: 1px solid var(--animated-box-border);
-  box-shadow: var(--animated-box-glow);
-  opacity: 0.24;
-  transform: scale(0.998);
-  animation: neon-frame-pulse 3.4s ease-in-out infinite;
-}
-
-.sidebar::after,
-.project-card::after { animation-delay: -1.7s; }
-
-.pub-entry:nth-child(even)::after,
-.pub-bib::after { animation-delay: -2.5s; }
-
-@keyframes neon-panel-float {
-  from { transform: translate3d(0, 1px, 0); }
-  to   { transform: translate3d(0, -3px, 0); }
-}
-
-@keyframes neon-card-float {
-  from { transform: translate3d(-1px, 1px, 0); }
-  to   { transform: translate3d(1px, -2px, 0); }
-}
-
-@keyframes neon-frame-pulse {
-  0%, 100% { opacity: 0.22; transform: scale(0.998); }
-  50%      { opacity: 0.82; transform: scale(1.004); }
 }
 
 blockquote {
@@ -1066,12 +625,9 @@ blockquote {
 @media screen and (max-width: 600px) {
   body {
     max-width: 100%;
-    font-size: 0.98rem;
     line-height: 1.58;
     overflow-x: hidden;
   }
-
-  body::before { display: none; }
 
   #main {
     box-sizing: border-box;
@@ -1080,22 +636,6 @@ blockquote {
     margin-top: 0.75rem;
     padding-right: 0.65rem;
     padding-left: 0.65rem;
-  }
-
-  .synth-scene {
-    background-size: 100% 100%;
-  }
-
-  .synth-aurora {
-    opacity: calc(var(--aurora-alpha) * 0.55);
-    filter: none;
-  }
-
-  .synth-scene::before {
-    top: 5.75rem;
-    right: -2.5rem;
-    width: 145px;
-    opacity: var(--sun-alpha-mobile);
   }
 
   .synth-scene::after {
@@ -1107,44 +647,8 @@ blockquote {
     background-size: 42px 36px;
   }
 
-  .synth-city--far,
-  .synth-palm,
-  .synth-symbol {
-    display: none;
-  }
-
-  .synth-city--near {
-    bottom: 43%;
-    height: 17%;
-    opacity: calc(var(--city-near-alpha) * 0.62);
-  }
-
-  .synth-ocean {
-    top: 58%;
-    height: 16%;
-  }
-
   .synth-stars {
     opacity: calc(var(--stars-alpha) * 0.58);
-  }
-
-  .synth-ufo {
-    top: 5.5rem;
-    right: -1.5rem;
-    left: auto;
-    width: 132px;
-    opacity: var(--ufo-alpha-mobile);
-    animation-name: synth-ufo-mobile-flight;
-    animation-duration: 8.5s;
-  }
-
-  .ufo-beam { opacity: 0.38; }
-
-  .synth-alien {
-    right: -0.5rem;
-    bottom: 0;
-    height: min(22vh, 170px);
-    opacity: var(--alien-alpha-mobile);
   }
 
   .page,
@@ -1152,11 +656,7 @@ blockquote {
   .sidebar {
     box-sizing: border-box;
     max-width: 100%;
-    border: 1px solid transparent;
     border-radius: 0;
-    outline: 0;
-    animation: none;
-    transform: none;
   }
 
   .page,
@@ -1175,13 +675,6 @@ blockquote {
     width: 100%;
     max-width: 100%;
     min-width: 0;
-  }
-
-  .page .page__inner-wrap,
-  .page .page__content,
-  .page .page__meta,
-  .page .page__share,
-  .archive .archive__item {
     float: none;
   }
 
@@ -1207,12 +700,6 @@ blockquote {
     margin: 0;
   }
 
-  .sidebar .author__avatar::after {
-    width: 86px;
-    animation: none;
-    opacity: 0.42;
-  }
-
   .sidebar .author__avatar img {
     width: 86px;
     max-width: 86px;
@@ -1235,7 +722,7 @@ blockquote {
 
   .sidebar .author__bio {
     margin: 0;
-    font-size: 0.74rem;
+    font-size: 0.78rem;
     line-height: 1.42;
   }
 
@@ -1267,21 +754,11 @@ blockquote {
 
   .sidebar .author__urls li,
   .sidebar .author__urls a {
-    font-size: 0.77rem;
-  }
-
-  .page::after,
-  .archive::after,
-  .sidebar::after,
-  .project-card::after,
-  .pub-entry::after,
-  .pub-bib::after {
-    animation: none;
-    opacity: 0.22;
+    font-size: 0.76rem;
   }
 
   .page__title {
-    font-size: clamp(1.55rem, 9vw, 2rem);
+    font-size: clamp(1.45rem, 8vw, 1.9rem);
     overflow-wrap: anywhere;
   }
 
@@ -1289,8 +766,6 @@ blockquote {
   .pub-entry,
   .pub-bib {
     max-width: 100%;
-    animation: none;
-    transform: none;
   }
 
   .project-card__header {
@@ -1303,8 +778,10 @@ blockquote {
   }
 
   .pub-entry {
-    padding: 0.95rem 0.75rem 0.9rem 1.9em;
+    padding: 0.95rem 0.75rem 0.9rem 2.2em;
   }
+
+  .pub-entry::before { left: 0.6em; }
 
   pre,
   table {
@@ -1313,37 +790,15 @@ blockquote {
   }
 }
 
-@keyframes synth-ufo-mobile-flight {
-  from { transform: translate3d(0, 2px, 0) rotate(-1deg); }
-  to   { transform: translate3d(-22px, -5px, 0) rotate(1deg); }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .synth-scene,
-  .synth-aurora,
-  .synth-ocean,
-  .synth-stars,
-  .synth-symbol,
-  .synth-ufo,
-  .ufo-beam,
-  .synth-alien,
-  .alien-eyes,
-  .author__avatar::after,
-  .page,
-  .archive,
-  .sidebar,
-  .project-card,
-  .pub-entry,
-  .pub-bib,
-  .page::after,
-  .archive::after,
-  .sidebar::after,
-  .project-card::after,
-  .pub-entry::after,
-  .pub-bib::after,
   a,
-  .btn-pill {
-    animation: none;
+  .btn-pill,
+  .pub-entry {
     transition: none;
+  }
+
+  .btn-pill:hover,
+  .btn-pill:focus-visible {
+    transform: none;
   }
 }

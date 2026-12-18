@@ -51,6 +51,17 @@ Publications
 <h3 class="pub-heading">Journal Articles</h3>
 <ol class="pub-list">
 <li class="pub-entry">
+<p class="pub-cite"><strong>L. Suarez-Rodriguez</strong>, P. Goyes-Pe&ntilde;afiel, J. Torres-Quintero and H. Arguello, &ldquo;Depth-Aware Implicit Neural Representation Priors for 3D Gravity Inversion,&rdquo; <i>IEEE Access</i>, 2026.</p>
+<p class="pub-actions"><a class="btn-pill" href="https://doi.org/10.1109/ACCESS.2026.3761748" target="_blank" rel="noopener">DOI</a><a class="btn-pill" href="https://arxiv.org/abs/2608.08959" target="_blank" rel="noopener">arXiv</a><a class="btn-pill" href="https://github.com/leonsuarez24/Depth-gravity-inversion" target="_blank" rel="noopener">Code</a><button class="btn-pill btn-bib" type="button" data-bib="bib-suarez2026depth" aria-expanded="false" aria-controls="bib-suarez2026depth">BibTeX</button></p>
+<div class="pub-bib" id="bib-suarez2026depth" hidden><button class="pub-copy" type="button" data-copy="tex-suarez2026depth">Copy</button><pre id="tex-suarez2026depth">@article{suarez2026depth,
+  title   = {Depth-Aware Implicit Neural Representation Priors for 3D Gravity Inversion},
+  author  = {Suarez-Rodriguez, Leon and Goyes-Pe{\~n}afiel, Paul and Torres-Quintero, Javier and Arguello, Henry},
+  journal = {IEEE Access},
+  year    = {2026},
+  doi     = {10.1109/ACCESS.2026.3761748}
+}</pre></div>
+</li>
+<li class="pub-entry">
 <p class="pub-cite"><strong>L. Suarez-Rodriguez</strong>, R. Jacome and H. Arguello, &ldquo;Distilling Knowledge for Designing Computational Imaging Systems,&rdquo; <i>IEEE Transactions on Computational Imaging</i>, vol. 11, pp. 1306&ndash;1319, 2025.</p>
 <p class="pub-actions"><a class="btn-pill" href="https://doi.org/10.1109/TCI.2025.3612849" target="_blank" rel="noopener">DOI</a><a class="btn-pill" href="https://arxiv.org/abs/2501.17898" target="_blank" rel="noopener">arXiv</a><a class="btn-pill" href="https://github.com/leonsuarez24/DKDCIS" target="_blank" rel="noopener">Code</a><button class="btn-pill btn-bib" type="button" data-bib="bib-suarez2025distilling" aria-expanded="false" aria-controls="bib-suarez2025distilling">BibTeX</button></p>
 <div class="pub-bib" id="bib-suarez2025distilling" hidden><button class="pub-copy" type="button" data-copy="tex-suarez2025distilling">Copy</button><pre id="tex-suarez2025distilling">@article{suarez2025distilling,
@@ -198,31 +209,6 @@ Publications
   pages     = {3993--3999},
   year      = {2024},
   doi       = {10.1109/ICIP51287.2024.10648100}
-}</pre></div>
-</li>
-</ol>
-<h3 class="pub-heading">Preprints</h3>
-<ol class="pub-list">
-<li class="pub-entry">
-<p class="pub-cite">R. Gualdr&oacute;n-Hurtado, R. Jacome, <strong>L. Suarez</strong> and H. Arguello, &ldquo;DIPA: Distilled Preconditioned Algorithms for Solving Imaging Inverse Problems,&rdquo; <i>arXiv preprint arXiv:2605.15456</i>, 2026.</p>
-<p class="pub-actions"><a class="btn-pill" href="https://arxiv.org/abs/2605.15456" target="_blank" rel="noopener">arXiv</a><button class="btn-pill btn-bib" type="button" data-bib="bib-gualdron2026dipa" aria-expanded="false" aria-controls="bib-gualdron2026dipa">BibTeX</button></p>
-<div class="pub-bib" id="bib-gualdron2026dipa" hidden><button class="pub-copy" type="button" data-copy="tex-gualdron2026dipa">Copy</button><pre id="tex-gualdron2026dipa">@misc{gualdron2026dipa,
-  title         = &#123;{DIPA}: Distilled Preconditioned Algorithms for Solving Imaging Inverse Problems},
-  author        = {Gualdr{\'o}n-Hurtado, Romario and Jacome, Roman and Suarez, Leon and Arguello, Henry},
-  year          = {2026},
-  eprint        = {2605.15456},
-  archivePrefix = {arXiv}
-}</pre></div>
-</li>
-<li class="pub-entry">
-<p class="pub-cite"><strong>L. Suarez-Rodriguez</strong>, P. Goyes-Pe&ntilde;afiel, J. Torres-Quintero and H. Arguello, &ldquo;Depth-Aware Implicit Neural Representation Priors for 3D Gravity Inversion,&rdquo; <i>arXiv preprint arXiv:2608.08959</i>, 2026.</p>
-<p class="pub-actions"><a class="btn-pill" href="https://arxiv.org/abs/2608.08959" target="_blank" rel="noopener">arXiv</a><a class="btn-pill" href="https://github.com/leonsuarez24/Depth-gravity-inversion" target="_blank" rel="noopener">Code</a><button class="btn-pill btn-bib" type="button" data-bib="bib-suarez2026depth" aria-expanded="false" aria-controls="bib-suarez2026depth">BibTeX</button></p>
-<div class="pub-bib" id="bib-suarez2026depth" hidden><button class="pub-copy" type="button" data-copy="tex-suarez2026depth">Copy</button><pre id="tex-suarez2026depth">@misc{suarez2026depth,
-  title         = {Depth-Aware Implicit Neural Representation Priors for 3D Gravity Inversion},
-  author        = {Suarez-Rodriguez, Leon and Goyes-Pe{\~n}afiel, Paul and Torres-Quintero, Javier and Arguello, Henry},
-  year          = {2026},
-  eprint        = {2608.08959},
-  archivePrefix = {arXiv}
 }</pre></div>
 </li>
 </ol>
