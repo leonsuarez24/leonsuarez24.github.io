@@ -96,6 +96,12 @@
 
   p { margin: 0 0 4pt; }
 
+  /* Justified for print, but never hyphenated: split words break ATS keyword matching */
+  section p, section li {
+    text-align: justify;
+    hyphens: manual;
+  }
+
   .entry { margin-bottom: 7pt; break-inside: avoid; }
 
   .entry-head {
